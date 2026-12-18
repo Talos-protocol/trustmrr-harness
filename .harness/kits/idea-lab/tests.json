@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "check": "review_gate",
+      "name": "valid review",
+      "submission": {
+        "bundle_id": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3",
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "verdict": "test",
+        "summary": "Synthetic example only: explore a small feedback workflow.",
+        "signals": [
+          {
+            "hypothesis": "This synthetic record suggests a question to investigate, not proven demand.",
+            "evidence_ids": [
+              "github:0138a05d9d0e6013"
+            ]
+          }
+        ],
+        "risks": [
+          "Customer pain has not been observed.",
+          "No evidence of willingness to pay."
+        ],
+        "experiments": [
+          {
+            "hypothesis": "Small teams may need a simpler workflow.",
+            "test": "Show a clickable prototype to five target users.",
+            "success_criterion": "Proposed criterion: three can complete the test task without help."
+          }
+        ],
+        "prototype": {
+          "name": "Feedback triage",
+          "goal": "Explore whether a short feedback workflow is understandable.",
+          "screens": [
+            {
+              "title": "Capture feedback",
+              "body": "Enter a fictional feedback item.",
+              "fields": [
+                "Sample feedback"
+              ],
+              "action": "Continue"
+            },
+            {
+              "title": "Review feedback",
+              "body": "Simulated review only. No data is submitted.",
+              "fields": [],
+              "action": "Complete demo"
+            }
+          ]
+        }
+      },
+      "expect": "pass"
+    },
+    {
+      "check": "review_gate",
+      "name": "invented evidence blocked",
+      "submission": {
+        "bundle_id": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3",
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "verdict": "test",
+        "summary": "Synthetic example only: explore a small feedback workflow.",
+        "signals": [
+          {
+            "hypothesis": "This synthetic record suggests a question to investigate, not proven demand.",
+            "evidence_ids": [
+              "invented:fake"
+            ]
+          }
+        ],
+        "risks": [
+          "Customer pain has not been observed.",
+          "No evidence of willingness to pay."
+        ],
+        "experiments": [
+          {
+            "hypothesis": "Small teams may need a simpler workflow.",
+            "test": "Show a clickable prototype to five target users.",
+            "success_criterion": "Proposed criterion: three can complete the test task without help."
+          }
+        ],
+        "prototype": {
+          "name": "Feedback triage",
+          "goal": "Explore whether a short feedback workflow is understandable.",
+          "screens": [
+            {
+              "title": "Capture feedback",
+              "body": "Enter a fictional feedback item.",
+              "fields": [
+                "Sample feedback"
+              ],
+              "action": "Continue"
+            },
+            {
+              "title": "Review feedback",
+              "body": "Simulated review only. No data is submitted.",
+              "fields": [],
+              "action": "Complete demo"
+            }
+          ]
+        }
+      },
+      "expect": "fail",
+      "feedback_contains": "Unknown or non-current"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "idea_context",
+      "name": "pinned context",
+      "input": {},
+      "output_contains": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3"
+    },
+    {
+      "tool": "market_evidence",
+      "name": "retrieve records",
+      "input": {
+        "category": "ai"
+      },
+      "output_contains": "total_matches"
+    }
+  ],
+  "runs": [
+    {
+      "name": "reject and correct invented evidence",
+      "task": "Synthetic idea review only",
+      "script": [
+        {
+          "call": {
+            "name": "idea_context",
+            "input": {}
+          }
+        },
+        {
+          "call": {
+            "name": "market_evidence",
+            "input": {
+              "category": "ai"
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_idea_review",
+            "input": {
+              "bundle_id": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3",
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "verdict": "test",
+              "summary": "Synthetic example only: explore a small feedback workflow.",
+              "signals": [
+                {
+                  "hypothesis": "This synthetic record suggests a question to investigate, not proven demand.",
+                  "evidence_ids": [
+                    "invented:fake"
+                  ]
+                }
+              ],
+              "risks": [
+                "Customer pain has not been observed.",
+                "No evidence of willingness to pay."
+              ],
+              "experiments": [
+                {
+                  "hypothesis": "Small teams may need a simpler workflow.",
+                  "test": "Show a clickable prototype to five target users.",
+                  "success_criterion": "Proposed criterion: three can complete the test task without help."
+                }
+              ],
+              "prototype": {
+                "name": "Feedback triage",
+                "goal": "Explore whether a short feedback workflow is understandable.",
+                "screens": [
+                  {
+                    "title": "Capture feedback",
+                    "body": "Enter a fictional feedback item.",
+                    "fields": [
+                      "Sample feedback"
+                    ],
+                    "action": "Continue"
+                  },
+                  {
+                    "title": "Review feedback",
+                    "body": "Simulated review only. No data is submitted.",
+                    "fields": [],
+                    "action": "Complete demo"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_idea_review",
+            "input": {
+              "bundle_id": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3",
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "verdict": "test",
+              "summary": "Synthetic example only: explore a small feedback workflow.",
+              "signals": [
+                {
+                  "hypothesis": "This synthetic record suggests a question to investigate, not proven demand.",
+                  "evidence_ids": [
+                    "github:0138a05d9d0e6013"
+                  ]
+                }
+              ],
+              "risks": [
+                "Customer pain has not been observed.",
+                "No evidence of willingness to pay."
+              ],
+              "experiments": [
+                {
+                  "hypothesis": "Small teams may need a simpler workflow.",
+                  "test": "Show a clickable prototype to five target users.",
+                  "success_criterion": "Proposed criterion: three can complete the test task without help."
+                }
+              ],
+              "prototype": {
+                "name": "Feedback triage",
+                "goal": "Explore whether a short feedback workflow is understandable.",
+                "screens": [
+                  {
+                    "title": "Capture feedback",
+                    "body": "Enter a fictional feedback item.",
+                    "fields": [
+                      "Sample feedback"
+                    ],
+                    "action": "Continue"
+                  },
+                  {
+                    "title": "Review feedback",
+                    "body": "Simulated review only. No data is submitted.",
+                    "fields": [],
+                    "action": "Complete demo"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "finished",
+        "support": "verified",
+        "landed_contains": "dry_run"
+      },
+      "land": true
+    }
+  ]
+}

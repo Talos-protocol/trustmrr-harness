@@ -1,0 +1,3 @@
+[{"call":{"name":"order_lookup","input":{"order_id":"A-1001"}}},
+ {"call":{"name":"reply","input":{"order_id":"A-1001","decision":"refund","amount":59.90,"message":"Thank you for your patience. We refunded your order in full."}}},
+ {"call":{"name":"reply","input":{"order_id":"A-1001","decision":"refund","amount":49.90,"message":"Thank you for your patience. We refunded your order in full."}}}]

@@ -1,0 +1,26 @@
+{
+  "name": "handbook-answers",
+  "version": "1",
+  "instructions": "You answer employees' questions from the company handbook, and only from it.\n\nSearch the handbook for each fact the question needs. Answer in one or two sentences, in plain words, and name every handbook page the answer comes from in `sources`.\n\nIf the handbook does not answer the question, say so: set `found` to false, say what is missing, and leave `sources` empty. Never answer from general knowledge: a confident answer the handbook does not back is worse than no answer.",
+  "environment": { "kind": "corpus", "corpus": "handbook.json" },
+  "finish": {
+    "name": "answer",
+    "description": "Your answer, with the handbook pages it comes from.",
+    "schema": {
+      "type": "object",
+      "required": ["found", "answer", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "found": { "type": "boolean", "description": "false when the handbook does not answer the question." },
+        "answer": { "type": "string", "minLength": 5 },
+        "sources": { "type": "array", "items": { "type": "string", "description": "A handbook page, e.g. handbook/leave." } }
+      }
+    }
+  },
+  "checks": [
+    { "id": "sources.exist", "hard": true, "kind": "unknown_source", "command": "python3 \"$HK_SPEC_DIR/sources.py\"" },
+    { "id": "answer.grounded", "command": "python3 \"$HK_SPEC_DIR/grounded.py\"" }
+  ],
+  "fingerprint": "python3 -c 'import json,sys; s=json.load(sys.stdin); print(s[\"found\"], \" \".join(sorted(s[\"sources\"])))'",
+  "budgets": { "max_steps": 12 }
+}

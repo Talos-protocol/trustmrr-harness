@@ -1,0 +1,22 @@
+[harness]
+default = ".harness/kits/indie-market/kit.json"
+max_steps = 18
+
+[models]
+ladder = ["haiku", "sonnet", "opus"]
+verifier = "sonnet"
+# Connected agents (including Codex) must not silently hand off to Claude.
+escalation = "off"
+consults = 0
+learn = true
+value = 1.0
+judges = ["agree", "review"]
+audit = 0.1
+tier_tools = "harness"
+
+[memory]
+mode = "run"
+
+[policy]
+redact_secrets = true
+protect = [".env", ".env.*", "market.toml", ".market/**"]

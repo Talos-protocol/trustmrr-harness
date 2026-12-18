@@ -1,0 +1,22 @@
+# The HarnessKit engine: the kernel (hk-kernel), the harness layer and the `harnesskit` command
+# (hk-harness), the context, memory and evidence engines, and the Python and Node bindings.
+[workspace]
+members = ["crates/hk-core", "crates/hk-context", "crates/hk-memory", "crates/hk-evidence", "crates/hk-engine", "crates/hk-kernel", "crates/hk-harness", "crates/hk-py", "crates/hk-node"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.89"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

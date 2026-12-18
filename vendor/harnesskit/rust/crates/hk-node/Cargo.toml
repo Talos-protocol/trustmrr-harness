@@ -1,0 +1,22 @@
+[package]
+name = "hk-node"
+version = "0.1.0"
+description = "HarnessKit engine for Node.js, in process: the session co-iterator over N-API"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+hk-harness = { path = "../hk-harness" }
+napi = { version = "3", default-features = false, features = ["napi4"] }
+napi-derive = "3"
+serde_json = { workspace = true }
+
+[build-dependencies]
+napi-build = "2"

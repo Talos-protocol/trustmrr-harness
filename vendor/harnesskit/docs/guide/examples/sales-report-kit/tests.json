@@ -1,0 +1,29 @@
+{
+  "workspace": "data",
+  "checks": [
+    { "check": "revenue.rules", "name": "paid, non-test orders",
+      "submission": { "sql": "SELECT SUM(amount_cents) / 100.0 FROM orders WHERE status = 'paid' AND is_test = 0 AND ordered_on LIKE '2026-03-%'", "answer": "$200.50" },
+      "expect": "pass" },
+    { "check": "revenue.rules", "name": "counts the test order",
+      "submission": { "sql": "SELECT SUM(amount_cents) / 100.0 FROM orders WHERE status = 'paid'", "answer": "$1,269.50" },
+      "expect": "fail", "feedback_contains": "is_test = 0" },
+    { "check": "revenue.rules", "name": "counts refunded and pending orders",
+      "submission": { "sql": "SELECT SUM(amount_cents) FROM orders WHERE is_test = 0", "answer": "34050" },
+      "expect": "fail", "feedback_contains": "status = 'paid'" },
+    { "check": "revenue.rules", "name": "a query that does not touch orders",
+      "submission": { "sql": "SELECT 1", "answer": "1" },
+      "expect": "pass" }
+  ],
+  "runs": [
+    { "name": "a total that includes a test order is refused, then corrected",
+      "task": "What was our revenue in March 2026, in dollars?",
+      "script": [
+        { "call": { "name": "data_sql", "input": { "query": "SELECT SUM(amount_cents) / 100.0 AS revenue FROM orders WHERE status = 'paid' AND ordered_on LIKE '2026-03-%'" } } },
+        { "call": { "name": "answer", "input": { "sql": "SELECT SUM(amount_cents) / 100.0 AS revenue FROM orders WHERE status = 'paid' AND ordered_on LIKE '2026-03-%'", "answer": "1199.5" } } },
+        { "call": { "name": "data_sql", "input": { "query": "SELECT SUM(amount_cents) / 100.0 AS revenue FROM orders WHERE status = 'paid' AND is_test = 0 AND ordered_on LIKE '2026-03-%'" } } },
+        { "call": { "name": "answer", "input": { "sql": "SELECT SUM(amount_cents) / 100.0 AS revenue FROM orders WHERE status = 'paid' AND is_test = 0 AND ordered_on LIKE '2026-03-%'", "answer": "200.5" } } }
+      ],
+      "expect": { "outcome": "finished", "support": "verified" },
+      "land": true }
+  ]
+}

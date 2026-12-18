@@ -1,0 +1,42 @@
+# Append ONE OR MORE of these blocks to market.toml and edit them.
+# The operator must have permission for the selected source, storage and use.
+
+# Import a CSV/JSON data export you are authorized to analyze.
+[sources.my_directory]
+enabled = false
+kind = "file"
+path = "examples/example-signals.csv"
+
+# An RSS or Atom feed with public products/news.
+[sources.my_feed]
+enabled = false
+kind = "rss"
+url = "https://example.com/feed.xml"
+rpm = 6
+
+# Any documented, permitted GET JSON API. Defaults field names match CSV below.
+# Both windows are fetched separately. Page/size/start/end parameter names and
+# nested response fields are user-configurable. For unpaged feeds omit page_param.
+[sources.my_api]
+enabled = false
+kind = "json"
+url = "https://example.com/api/products"
+items_path = "data.items"
+page_param = "page"
+size_param = "limit"
+start_param = "from"
+end_param = "to"
+more_path = "data.hasMore"
+token_env = "MY_API_TOKEN"
+rpm = 6
+[sources.my_api.params]
+sort = "newest"
+[sources.my_api.fields]
+id = "id"
+title = "name"
+url = "url"
+description = "summary"
+date = "publishedAt"
+category = "category"
+engagement = "metrics.votes"
+mrr_usd = "metrics.mrrUsd"

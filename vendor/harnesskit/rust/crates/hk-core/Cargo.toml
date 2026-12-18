@@ -1,0 +1,18 @@
+[package]
+name = "hk-core"
+version = "0.2.0"
+description = "HarnessKit engine core: tokenizer, BM25, personalized PageRank, append-only log, checksummed snapshots, LRU cache and time parsing shared by the context and memory engines"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crc32fast = "1.4"
+regex = "1"
+serde = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+bincode = "1.3"
+tempfile = { workspace = true }

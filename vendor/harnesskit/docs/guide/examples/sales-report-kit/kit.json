@@ -1,0 +1,10 @@
+{
+  "name": "sales-report",
+  "version": "1",
+  "extends": "analyze",
+  "instructions": "House rules for sales figures:\n- Revenue counts only orders with status 'paid'. Refunded and pending orders are not revenue.\n- Orders with is_test = 1 are test orders. Never count them.\n- amount_cents is in cents. Report money in dollars with two decimals.",
+  "checks": [
+    { "id": "revenue.rules", "hard": true, "kind": "house_rules", "command": "python3 \"$HK_SPEC_DIR/rules.py\"" }
+  ],
+  "budgets": { "max_steps": 20 }
+}

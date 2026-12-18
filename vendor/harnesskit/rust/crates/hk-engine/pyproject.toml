@@ -1,0 +1,16 @@
+# Packaging of the hk-engine binary as a Python wheel (maturin, bin bindings): installing
+# `harnesskit-engine` puts `hk-engine` on PATH, where `harnesskit.engine` finds it. Built by
+# .github/workflows/engine-release.yml; not needed for development.
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "harnesskit-engine"
+description = "HarnessKit engine binary (code context and project memory); used by the harnesskit package"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dynamic = ["version"]
+
+[tool.maturin]
+bindings = "bin"

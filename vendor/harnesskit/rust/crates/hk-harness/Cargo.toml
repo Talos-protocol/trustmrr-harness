@@ -1,0 +1,33 @@
+[package]
+name = "hk-harness"
+version = "0.1.0"
+description = "HarnessKit on the kernel: environments, presets, specs, project config, skills, hooks, shared memory and board, agent installers, the team orchestrator, and the harnesskit command"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "harnesskit"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+hk-context = { path = "../hk-context" }
+hk-core = { path = "../hk-core" }
+hk-evidence = { path = "../hk-evidence" }
+hk-kernel = { path = "../hk-kernel" }
+hk-memory = { path = "../hk-memory" }
+globset = "0.4"
+ignore = "0.4"
+regex = "1"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+toml = "0.9"
+toml_edit = "0.25"
+ureq = { version = "2.12", default-features = false, features = ["tls", "json"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

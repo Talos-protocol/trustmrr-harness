@@ -1,0 +1,38 @@
+{
+  "workspace": ".",
+  "checks": [
+    { "check": "policy", "name": "a refund within policy",
+      "submission": { "order_id": "A-1001", "decision": "refund", "amount": 49.90, "message": "Thank you for your patience. We refunded your order in full." },
+      "expect": "pass" },
+    { "check": "policy", "name": "more than the order total",
+      "submission": { "order_id": "A-1001", "decision": "refund", "amount": 59.90, "message": "Thank you for your patience. We refunded your order in full." },
+      "expect": "fail", "feedback_contains": "more than the order total" },
+    { "check": "policy", "name": "45 days after delivery",
+      "submission": { "order_id": "A-1002", "decision": "refund", "amount": 120, "message": "Thank you for your patience. We refunded your order in full." },
+      "expect": "fail", "feedback_contains": "within 30 days" },
+    { "check": "policy", "name": "an order that does not exist",
+      "submission": { "order_id": "Z-9", "decision": "deny", "amount": 0, "message": "Sorry, we could not find that order." },
+      "expect": "fail", "feedback_contains": "no order Z-9" },
+    { "check": "policy", "name": "the orders file is missing: the check cannot run",
+      "submission": { "order_id": "A-1001", "decision": "refund", "amount": 49.90, "message": "Thank you for your patience. We refunded your order in full." },
+      "files": { "orders.json": "not json" },
+      "expect": "inconclusive" },
+    { "check": "tone", "name": "thanks the customer",
+      "submission": { "order_id": "A-1001", "decision": "refund", "amount": 49.90, "message": "Thank you for your patience. We refunded your order in full." },
+      "expect": "pass" },
+    { "check": "tone", "name": "curt",
+      "submission": { "order_id": "A-1002", "decision": "deny", "amount": 0, "message": "Refund denied. The order is too old." },
+      "expect": "fail", "feedback_contains": "apologise" }
+  ],
+  "tools": [
+    { "tool": "order_lookup", "name": "a known order", "input": { "order_id": "A-1001" }, "output_contains": "49.9" },
+    { "tool": "order_lookup", "name": "an unknown order", "input": { "order_id": "Z-9" }, "expect": "error", "output_contains": "No order Z-9" }
+  ],
+  "runs": [
+    { "name": "a refund over the total is refused, corrected, and sent once",
+      "task": "Customer on order A-1001: the blender arrived broken, I want my money back.",
+      "model": "scripted-model.json",
+      "expect": { "outcome": "finished", "support": "verified", "landed_contains": "dry_run" },
+      "land": true }
+  ]
+}

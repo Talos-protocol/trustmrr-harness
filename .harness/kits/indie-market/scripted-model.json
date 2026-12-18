@@ -1,0 +1,52 @@
+[
+  {
+    "call": {
+      "name": "market_overview",
+      "input": {}
+    }
+  },
+  {
+    "call": {
+      "name": "trend_evidence",
+      "input": {
+        "trend_id": "ai"
+      }
+    }
+  },
+  {
+    "call": {
+      "name": "submit_research",
+      "input": {
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "invented:missing"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "call": {
+      "name": "submit_research",
+      "input": {
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "github:462a5ed69c0cd96b"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      }
+    }
+  }
+]

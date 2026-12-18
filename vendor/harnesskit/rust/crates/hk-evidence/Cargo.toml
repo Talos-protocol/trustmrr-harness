@@ -1,0 +1,14 @@
+[package]
+name = "hk-evidence"
+version = "0.1.0"
+description = "HarnessKit evidence engine: a text corpus with an entity graph, hybrid multi-hop retrieval (BM25 + personalized PageRank seeded by query entities, carried hop answers and read passages), a rule-checked requirement register and context packs"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hk-core = { path = "../hk-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = "2"

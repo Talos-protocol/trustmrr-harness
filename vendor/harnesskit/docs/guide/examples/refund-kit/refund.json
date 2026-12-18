@@ -1,0 +1,25 @@
+{
+  "name": "refund-reply",
+  "instructions": "You answer refund requests. Look the order up, decide within the policy (refunds only within 30 days of delivery, never more than the order total), and write the reply to the customer.",
+  "environment": { "kind": "workspace", "read_only": true, "shell": false, "code_index": false },
+  "tools": [
+    { "name": "order_lookup", "description": "An order by id: total, status and days since delivery.", "read_only": true,
+      "input_schema": { "type": "object", "properties": { "order_id": { "type": "string" } }, "required": ["order_id"] },
+      "command": "python3 \"$HK_SPEC_DIR/lookup.py\"" }
+  ],
+  "finish": { "name": "reply", "description": "Your decision and the message to the customer.",
+    "schema": { "type": "object", "required": ["order_id", "decision", "amount", "message"], "properties": {
+      "order_id": { "type": "string" },
+      "decision": { "type": "string", "enum": ["refund", "deny"] },
+      "amount":   { "type": "number", "minimum": 0 },
+      "message":  { "type": "string", "minLength": 20 } } } },
+  "checks": [
+    { "id": "policy", "hard": true, "proof": true, "command": "python3 \"$HK_SPEC_DIR/policy.py\"" },
+    { "id": "tone", "command": "python3 \"$HK_SPEC_DIR/tone.py\"" }
+  ],
+  "advisory": ["tone"],
+  "land": { "command": "python3 \"$HK_SPEC_DIR/send.py\"" },
+  "irreversible": true,
+  "fingerprint": "python3 -c 'import json,sys; s=json.load(sys.stdin); print(s[\"decision\"], s[\"amount\"])'",
+  "budgets": { "max_steps": 10 }
+}

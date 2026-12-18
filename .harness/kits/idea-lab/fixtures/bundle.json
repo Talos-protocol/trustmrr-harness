@@ -1,0 +1,12 @@
+{
+  "case_id": "synthetic-idea",
+  "idea": "Example workflow feedback tool",
+  "answers": {
+    "customer": "small teams",
+    "pain": "hard to track user feedback"
+  },
+  "feedback": [],
+  "previous_review": null,
+  "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+  "bundle_id": "7615a3aa3832b3244a223cea40646aa8c4491371ea2f5f5cb85acd74ea852fd3"
+}

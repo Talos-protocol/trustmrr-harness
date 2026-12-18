@@ -1,0 +1,24 @@
+[package]
+name = "hk-context"
+version = "0.2.0"
+description = "HarnessKit context engine: deterministic parsing, indexing, code graph and ranked retrieval for agent harnesses"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bincode = "1.3"
+hk-core = { path = "../hk-core" }
+ignore = "0.4"
+rayon = "1.10"
+regex = "1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = "2"
+tree-sitter = "0.25"
+tree-sitter-python = "0.25"
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,41 @@
+{
+  "name": "pr-review",
+  "version": "1",
+  "instructions": "You review a change to this repository. The task names the files that changed, or includes the diff. Read every changed file and the code it calls before you judge it.\n\nReport only problems you can point at: a bug, a missing edge case, a broken contract, a security issue. Each finding names the file and the line, says what goes wrong (with the input that triggers it), and how to fix it. Do not report style or naming.\n\nIf nothing is wrong, say so: verdict \"approve\" with no findings. Do not invent findings to look thorough.",
+  "environment": { "kind": "workspace", "read_only": true, "shell": false },
+  "finish": {
+    "name": "review",
+    "description": "Your review of the change.",
+    "schema": {
+      "type": "object",
+      "required": ["verdict", "summary", "findings"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "type": "string", "enum": ["approve", "request_changes"] },
+        "summary": { "type": "string", "minLength": 10 },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "line", "severity", "comment"],
+            "additionalProperties": false,
+            "properties": {
+              "file": { "type": "string", "description": "Path from the repository root." },
+              "line": { "type": "integer", "minimum": 1 },
+              "severity": { "type": "string", "enum": ["bug", "risk", "nit"] },
+              "comment": { "type": "string", "minLength": 20 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    { "id": "findings.real", "hard": true, "kind": "bad_location", "command": "python3 \"$HK_SPEC_DIR/findings.py\"" },
+    { "id": "verdict.consistent", "hard": true, "kind": "inconsistent", "command": "python3 \"$HK_SPEC_DIR/verdict.py\"" },
+    { "id": "findings.specific", "command": "python3 \"$HK_SPEC_DIR/specific.py\"" }
+  ],
+  "land": { "command": "python3 \"$HK_SPEC_DIR/write_review.py\"" },
+  "fingerprint": "python3 \"$HK_SPEC_DIR/fingerprint.py\"",
+  "budgets": { "max_steps": 30, "max_attempts": 3 }
+}

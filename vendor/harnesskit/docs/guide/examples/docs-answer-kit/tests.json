@@ -1,0 +1,44 @@
+{
+  "workspace": ".",
+  "checks": [
+    { "check": "sources.exist", "name": "an answer with its page",
+      "submission": { "found": true, "answer": "Up to 5 unused days carry over; the rest expire on 31 December.", "sources": ["handbook/leave"] },
+      "expect": "pass" },
+    { "check": "sources.exist", "name": "a page that is not in the handbook",
+      "submission": { "found": true, "answer": "You get 10 sick days a year.", "sources": ["handbook/sick-leave"] },
+      "expect": "fail", "feedback_contains": "not handbook pages" },
+    { "check": "sources.exist", "name": "an answer with no source",
+      "submission": { "found": true, "answer": "You get 25 days of paid leave.", "sources": [] },
+      "expect": "fail", "feedback_contains": "names no handbook page" },
+    { "check": "sources.exist", "name": "the handbook does not say",
+      "submission": { "found": false, "answer": "The handbook does not cover parental leave. Ask HR.", "sources": [] },
+      "expect": "pass" },
+    { "check": "sources.exist", "name": "the handbook file is broken: the check cannot run",
+      "submission": { "found": true, "answer": "You get 25 days of paid leave.", "sources": ["handbook/leave"] },
+      "files": { "handbook.json": "{" },
+      "expect": "inconclusive" },
+    { "check": "answer.grounded", "name": "the figure is on the page",
+      "submission": { "found": true, "answer": "Meals while travelling are covered up to 60 dollars a day.", "sources": ["handbook/expenses"] },
+      "expect": "pass" },
+    { "check": "answer.grounded", "name": "a figure the page does not have",
+      "submission": { "found": true, "answer": "Meals while travelling are covered up to 80 dollars a day.", "sources": ["handbook/expenses"] },
+      "expect": "fail", "feedback_contains": "80" }
+  ],
+  "runs": [
+    { "name": "an invented page is refused, then the real one is cited",
+      "task": "How many unused leave days can I carry over to next year?",
+      "script": [
+        { "call": { "name": "search", "input": { "query": "unused leave days carry over" } } },
+        { "call": { "name": "answer", "input": { "found": true, "answer": "Up to 5 unused days carry over to the next year.", "sources": ["handbook/vacation"] } } },
+        { "call": { "name": "answer", "input": { "found": true, "answer": "Up to 5 unused days carry over to the next year.", "sources": ["handbook/leave"] } } }
+      ],
+      "expect": { "outcome": "finished", "support": "verified" } },
+    { "name": "a question the handbook does not answer",
+      "task": "How much parental leave do I get?",
+      "script": [
+        { "call": { "name": "search", "input": { "query": "parental leave" } } },
+        { "call": { "name": "answer", "input": { "found": false, "answer": "The handbook does not cover parental leave. Ask HR.", "sources": [] } } }
+      ],
+      "expect": { "outcome": "finished", "support": "verified" } }
+  ]
+}

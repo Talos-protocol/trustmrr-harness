@@ -1,0 +1,121 @@
+# Scales bound the per-source cost. Values can be overridden per source.
+[market]
+scale = "standard"
+days = 30
+top = 12
+workers = 3
+timeout_seconds = 20
+
+[scales.quick]
+records_per_source = 40
+requests_per_source = 2
+mcp_requests_per_source = 5
+max_total_requests = 12
+[scales.standard]
+records_per_source = 120
+requests_per_source = 6
+mcp_requests_per_source = 11
+max_total_requests = 36
+[scales.deep]
+records_per_source = 500
+requests_per_source = 16
+mcp_requests_per_source = 25
+max_total_requests = 96
+
+[weights]
+presence = 0.25
+momentum = 0.35
+breadth = 0.20
+engagement = 0.10
+revenue = 0.10
+
+[sources.hn]
+kind = "hn"
+enabled = true
+tags = "show_hn"
+query = ""
+rpm = 20
+
+[sources.github]
+kind = "github"
+enabled = true
+query = "topic:saas"
+rpm = 8
+token_env = "GITHUB_TOKEN"
+
+# Official public Product Hunt MCP. No developer API key required.
+# Bounded, private research; obtain any necessary permission for commercial
+# reuse or redistribution. No account or write tools are called.
+[sources.producthunt]
+kind = "producthunt_mcp"
+enabled = true
+items_per_day = 8
+rpm = 12
+
+# Legacy GraphQL alternative (not enabled; do not combine with the MCP).
+[sources.producthunt_graphql]
+kind = "producthunt"
+enabled = false
+usage_confirmed = false
+token_env = "PRODUCT_HUNT_TOKEN"
+topic = ""
+rpm = 12
+
+# Official public AI discovery, one fixed bounded sample of up to 50 entries.
+# Private one-off research only; do not build a historical directory.
+[sources.trustmrr]
+kind = "trustmrr_discovery"
+enabled = true
+rpm = 10
+
+# ONLY enable authenticated API with prior written permission covering AI
+# grounding, storage, downstream use and sharing. Disable public discovery first.
+[sources.trustmrr_api]
+kind = "trustmrr"
+enabled = false
+permission_confirmed = false
+token_env = "TRUSTMRR_API_KEY"
+rpm = 10
+limit = 20
+max_requests = 2
+[sources.trustmrr_api.filters]
+sort = "growth-desc"
+fundingStatus = "bootstrapped"
+
+# Add any permitted source via the file, RSS, or JSON adapters.
+# See examples/sources.toml for ready-to-copy configurations.
+
+# Explicit source category takes priority; otherwise most keyword matches wins.
+# Stable keys (slugs) and weights make repeated runs comparable.
+[categories.ai]
+label = "AI & agents"
+keywords = ["ai", "llm", "agent", "chatbot", "gpt", "inference", "rag", "artificial intelligence"]
+aliases = ["ai", "artificial-intelligence", "artificial intelligence"]
+[categories.developer-tools]
+label = "Developer tools"
+keywords = ["developer", "devtools", "api", "sdk", "cli", "debugging", "deployment", "testing", "database"]
+aliases = ["developer-tools", "developer tools", "devtools", "no-code"]
+[categories.productivity]
+label = "Productivity & workflows"
+keywords = ["productivity", "workflow", "automation", "calendar", "notion", "task", "notes", "time tracking"]
+aliases = ["productivity"]
+[categories.marketing]
+label = "Marketing & sales"
+keywords = ["marketing", "seo", "newsletter", "email", "analytics", "lead generation", "sales", "social media"]
+aliases = ["marketing", "analytics", "sales", "social-media", "content-creation"]
+[categories.design]
+label = "Design & media"
+keywords = ["design", "image", "video", "audio", "graphics", "figma", "photo", "creative"]
+aliases = ["design-tools", "design tools", "entertainment"]
+[categories.commerce]
+label = "Commerce & finance"
+keywords = ["ecommerce", "shopify", "billing", "payment", "invoice", "finance", "subscription"]
+aliases = ["ecommerce", "fintech", "marketplace"]
+[categories.education]
+label = "Education & learning"
+keywords = ["education", "learning", "study", "flashcards", "course", "tutor"]
+aliases = ["education"]
+[categories.security]
+label = "Security & privacy"
+keywords = ["security", "privacy", "password", "encryption", "vulnerability", "compliance"]
+aliases = ["security"]

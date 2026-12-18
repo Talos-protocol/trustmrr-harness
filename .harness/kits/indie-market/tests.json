@@ -1,0 +1,238 @@
+{
+  "checks": [
+    {
+      "check": "grounded_evidence",
+      "name": "known current evidence",
+      "submission": {
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "github:462a5ed69c0cd96b"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      },
+      "expect": "pass"
+    },
+    {
+      "check": "grounded_evidence",
+      "name": "invented evidence is blocked",
+      "submission": {
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "invented:missing"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      },
+      "expect": "fail",
+      "feedback_contains": "Unknown evidence_id"
+    },
+    {
+      "check": "grounded_evidence",
+      "name": "stale snapshot blocked",
+      "submission": {
+        "snapshot_id": "stale",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "github:462a5ed69c0cd96b"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      },
+      "expect": "fail",
+      "feedback_contains": "snapshot_id does not match"
+    },
+    {
+      "check": "grounded_evidence",
+      "name": "historical evidence cannot support a current finding",
+      "submission": {
+        "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+        "findings": [
+          {
+            "trend_id": "ai",
+            "evidence_ids": [
+              "github:0f05183a7c1f6ec7"
+            ],
+            "action": "validate_demand",
+            "question": "Which specific workflow pain should we validate with prospective users?"
+          }
+        ]
+      },
+      "expect": "fail",
+      "feedback_contains": "not current evidence"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "market_overview",
+      "name": "snapshot overview",
+      "input": {},
+      "output_contains": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263"
+    },
+    {
+      "tool": "trend_evidence",
+      "name": "known category",
+      "input": {
+        "trend_id": "ai"
+      },
+      "output_contains": "github:462a5ed69c0cd96b"
+    },
+    {
+      "tool": "trend_evidence",
+      "name": "unknown category",
+      "input": {
+        "trend_id": "unknown"
+      },
+      "expect": "error",
+      "output_contains": "Unknown trend_id"
+    }
+  ],
+  "runs": [
+    {
+      "name": "wrong evidence is rejected then corrected",
+      "task": "Analyze the synthetic data.",
+      "script": [
+        {
+          "call": {
+            "name": "market_overview",
+            "input": {}
+          }
+        },
+        {
+          "call": {
+            "name": "trend_evidence",
+            "input": {
+              "trend_id": "ai"
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_research",
+            "input": {
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "findings": [
+                {
+                  "trend_id": "ai",
+                  "evidence_ids": [
+                    "invented:missing"
+                  ],
+                  "action": "validate_demand",
+                  "question": "Which specific workflow pain should we validate with prospective users?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_research",
+            "input": {
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "findings": [
+                {
+                  "trend_id": "ai",
+                  "evidence_ids": [
+                    "github:462a5ed69c0cd96b"
+                  ],
+                  "action": "validate_demand",
+                  "question": "Which specific workflow pain should we validate with prospective users?"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "outcome": "finished",
+        "support": "verified",
+        "landed_contains": "dry_run"
+      },
+      "land": true
+    },
+    {
+      "name": "persistent invented evidence is rejected",
+      "task": "Analyze the synthetic data.",
+      "script": [
+        {
+          "call": {
+            "name": "market_overview",
+            "input": {}
+          }
+        },
+        {
+          "call": {
+            "name": "submit_research",
+            "input": {
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "findings": [
+                {
+                  "trend_id": "ai",
+                  "evidence_ids": [
+                    "invented:missing"
+                  ],
+                  "action": "validate_demand",
+                  "question": "Which specific workflow pain should we validate with prospective users?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_research",
+            "input": {
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "findings": [
+                {
+                  "trend_id": "ai",
+                  "evidence_ids": [
+                    "invented:missing"
+                  ],
+                  "action": "validate_demand",
+                  "question": "Which specific workflow pain should we validate with prospective users?"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "call": {
+            "name": "submit_research",
+            "input": {
+              "snapshot_id": "907ddfb4b9c126f20f6319177dc795f2160737f91f06a26727331d1e494c1263",
+              "findings": [
+                {
+                  "trend_id": "ai",
+                  "evidence_ids": [
+                    "invented:missing"
+                  ],
+                  "action": "validate_demand",
+                  "question": "Which specific workflow pain should we validate with prospective users?"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expect": {
+        "support": "rejected"
+      },
+      "land": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "hk-py"
+version = "0.1.0"
+description = "HarnessKit engine for Python, in process: the session co-iterator over PyO3"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "hk_harness_native"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+hk-harness = { path = "../hk-harness" }
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
+serde_json = { workspace = true }
+
+[build-dependencies]
+pyo3-build-config = "0.30"

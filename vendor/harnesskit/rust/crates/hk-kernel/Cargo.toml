@@ -1,0 +1,17 @@
+[package]
+name = "hk-kernel"
+version = "0.1.0"
+description = "HarnessKit kernel: the general agent harness engine (model profiles, journaled loop, context and memory policies, control decisions, checks) with no domain knowledge"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,34 @@
+name: Offline verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate synthetic dashboard and reports
+        run: python market.py --demo --scale standard --as-of 2026-12-18
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build pinned engine and check both kits
+        run: python install_harnesskit.py --source
+      - name: Run offline evidence-gated replay
+        run: python run.py --snapshot .harness/kits/indie-market/fixtures/snapshot.json --model "scripted:$PWD/.harness/kits/indie-market/scripted-model.json"
+      - name: Run offline Idea Lab demonstration
+        run: python idea_lab.py demo

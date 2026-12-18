@@ -1,0 +1,7 @@
+id,customer,amount_cents,status,is_test,ordered_on
+1,acme,12000,paid,0,2026-03-02
+2,acme,8050,paid,0,2026-03-09
+3,globex,4000,refunded,0,2026-03-11
+4,initech,99900,paid,1,2026-03-15
+5,globex,3000,pending,0,2026-03-20
+6,initech,7000,paid,0,2026-04-01

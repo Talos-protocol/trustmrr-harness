@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "harnesskit-harness-native"
+version = "0.1.0"
+description = "The HarnessKit harness engine in process for Python (used by harnesskit.harness when installed)"
+requires-python = ">=3.11"
+
+[tool.maturin]
+module-name = "hk_harness_native"
+features = ["pyo3/extension-module"]

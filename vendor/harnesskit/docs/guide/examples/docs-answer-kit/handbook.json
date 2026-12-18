@@ -1,0 +1,6 @@
+[
+  { "url": "handbook/leave", "title": "Leave", "text": "Full-time employees get 25 days of paid leave a year. Leave is requested in the HR portal at least two weeks ahead. Up to 5 unused days carry over to the next year; the rest expire on 31 December." },
+  { "url": "handbook/expenses", "title": "Expenses", "text": "Expenses are claimed in the finance tool within 30 days of the purchase, with a receipt. Meals while travelling are covered up to 60 dollars a day. Anything above 500 dollars needs the manager's approval before the purchase." },
+  { "url": "handbook/remote", "title": "Remote work", "text": "Employees may work remotely up to three days a week. Working from another country for more than two weeks needs approval from HR, because of tax rules." },
+  { "url": "handbook/equipment", "title": "Equipment", "text": "New employees choose a laptop from the standard list. Laptops are replaced every three years. A lost laptop is reported to IT security within 24 hours." }
+]

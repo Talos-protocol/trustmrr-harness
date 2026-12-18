@@ -1,0 +1,4 @@
+id,title,url,description,date,category,engagement,mrr_usd
+example-1,Synthetic developer tool,https://example.com/example-1,API and CLI prototype,2026-12-01T10:00:00Z,developer-tools,15,
+example-2,Synthetic AI assistant,https://example.com/example-2,LLM agent prototype,2026-11-10T10:00:00Z,ai,5,
+example-3,Synthetic productivity tool,https://example.com/example-3,Workflow automation prototype,,productivity,,200
